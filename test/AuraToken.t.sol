@@ -63,10 +63,7 @@ contract AuraTokenTest is Test {
 
         assertEq(auraToken.balanceOf(eve), transferAmount);
         assertEq(auraToken.balanceOf(bob), STARTING_BALANCE - transferAmount);
-        assertEq(
-            auraToken.allowance(bob, alice),
-            allowanceAmount - transferAmount
-        );
+        assertEq(auraToken.allowance(bob, alice), allowanceAmount - transferAmount);
     }
 
     function testTransferFromRevertsIfAllowanceExceeded() public {
@@ -95,9 +92,5 @@ contract AuraTokenTest is Test {
     }
 
     event Transfer(address indexed from, address indexed to, uint256 value);
-    event Approval(
-        address indexed owner,
-        address indexed spender,
-        uint256 value
-    );
+    event Approval(address indexed owner, address indexed spender, uint256 value);
 }
